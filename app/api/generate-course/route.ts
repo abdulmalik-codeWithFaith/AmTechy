@@ -1,7 +1,6 @@
 import OpenAI from "openai";
 
-export const maxDuration = 60;
-
+export const maxDuration = 300;
 // Only a signed-in admin may use this route
 async function isAdmin(req: Request): Promise<boolean> {
   const token = req.headers.get("authorization")?.replace("Bearer ", "");
@@ -85,7 +84,7 @@ export async function POST(req: Request) {
     const client = new OpenAI({
       baseURL: "https://www.freeai.com/api/v1",
       apiKey: process.env.FREEAI_API_KEY,
-      timeout: 48_000,
+      timeout: 240_000,
       maxRetries: 0,
     });
 
