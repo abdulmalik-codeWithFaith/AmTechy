@@ -28,22 +28,64 @@ async function isAdmin(req: Request): Promise<boolean> {
   return fields?.role?.stringValue === "admin" || fields?.isAdmin?.booleanValue === true;
 }
 
+// Finds an embeddable YouTube video, skipping ones already used in this course
+async function findVideos(queries: string[]): Promise<string[]> {
+  const key = process.env.YOUTUBE_API_KEY;
+  if (!key) return queries.map(() => "");
+
+  const results = await Promise.all(
+    queries.map(async (q) => {
+      const params = new URLSearchParams({
+        part: "snippet",
+        type: "video",
+        videoEmbeddable: "true",
+        safeSearch: "strict",
+        relevanceLanguage: "en",
+        videoDuration: "medium",
+        maxResults: "6",
+        q,
+        key,
+      });
+      try {
+        const res = await fetch(`https://www.googleapis.com/youtube/v3/search?${params}`, {
+          signal: AbortSignal.timeout(6000),
+        });
+        if (!res.ok) {
+          console.error("YouTube search failed:", res.status, await res.text());
+          return [];
+        }
+        const items: { id?: { videoId?: string } }[] = (await res.json()).items ?? [];
+        return items.map((i) => i.id?.videoId).filter((id): id is string => Boolean(id));
+      } catch (error) {
+        console.error("YouTube search error:", error);
+        return [];
+      }
+    })
+  );
+
+  const used = new Set<string>();
+  return results.map((ids) => {
+    const id = ids.find((v) => !used.has(v));
+    if (!id) return "";
+    used.add(id);
+    return `https://www.youtube.com/embed/${id}`;
+  });
+}
+
 export async function POST(req: Request) {
   try {
     if (!(await isAdmin(req))) {
       return Response.json({ error: "Admins only" }, { status: 403 });
     }
 
-    const { topic, category, level, lessonCount } = await req.json();
-    if (typeof topic !== "string" || !topic.trim()) {
-      return Response.json({ error: "Topic is required" }, { status: 400 });
-    }
+    const { category, level, lessonCount, existingTitles } = await req.json();
+    const taken = Array.isArray(existingTitles) ? existingTitles.slice(-100).join("; ") : "";
     const count = Math.min(Math.max(Math.floor(Number(lessonCount)) || 4, 1), 6);
 
     const client = new OpenAI({
       baseURL: "https://www.freeai.com/api/v1",
       apiKey: process.env.FREEAI_API_KEY,
-      timeout: 55_000,
+      timeout: 48_000,
       maxRetries: 0,
     });
 
@@ -58,9 +100,10 @@ export async function POST(req: Request) {
         },
         {
           role: "user",
-          content: `Write a ${level || "beginner"} course about "${topic}" (category: ${category || "General"}) with exactly ${count} lessons.
+          content: `Pick one useful topic in the category "${category || "Web Development"}" and write a ${level || "beginner"} course about it with exactly ${count} lessons.
+Do not repeat any of these existing courses: ${taken || "none yet"}.
 JSON shape:
-{"title": "", "description": "", "lessons": [{"title": "", "description": "", "objectives": ["", "", ""], "content": "about 150 words", "codeExample": "short code, or empty if the topic needs none"}]}`,
+{"title": "", "description": "", "lessons": [{"title": "", "description": "", "objectives": ["", "", ""], "content": "about 150 words", "codeExample": "short code, or empty if the topic needs none", "videoQuery": "YouTube search words for a tutorial on this lesson"}]}`,
         },
       ],
     });
@@ -72,10 +115,16 @@ JSON shape:
       throw new Error("Incomplete course from AI");
     }
 
+    const lessons: Record<string, unknown>[] = data.lessons.slice(0, count);
+    const videos = await findVideos(
+      lessons.map((l) => String(l.videoQuery || `${data.title} ${l.title} tutorial`))
+    );
+
     return Response.json({
       title: String(data.title),
       description: String(data.description ?? ""),
-      lessons: data.lessons.slice(0, count).map((l: Record<string, unknown>) => ({
+      lessons: lessons.map((l, i) => ({
+        videoUrl: videos[i],
         title: String(l.title ?? ""),
         description: String(l.description ?? ""),
         objectives: Array.isArray(l.objectives) ? l.objectives.map(String) : [],

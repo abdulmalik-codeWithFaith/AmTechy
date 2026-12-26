@@ -45,6 +45,7 @@ interface Course {
 
 export default function CourseManagement() {
   const [loading, setLoading] = useState(false);
+  const [coursesLoaded, setCoursesLoaded] = useState(false);
   const [courses, setCourses] = useState<Course[]>([]);
   const [selectedCourse, setSelectedCourse] = useState<Course | null>(null);
   const [showCourseForm, setShowCourseForm] = useState(false);
@@ -87,6 +88,7 @@ export default function CourseManagement() {
         ...doc.data(),
       })) as Course[];
       setCourses(coursesList);
+      setCoursesLoaded(true);
     } catch (error) {
       console.error("Error loading courses:", error);
       showMessage("Failed to load courses", "error");
@@ -279,7 +281,7 @@ export default function CourseManagement() {
         </div>
       )}
 
-      <AICourseGenerator onPublished={loadCourses} />
+      <AICourseGenerator onPublished={loadCourses} courses={courses} ready={coursesLoaded} />
 
       {/* Create Course Form */}
       {showCourseForm && (
