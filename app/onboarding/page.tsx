@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import CareerQuiz from "@/components/CareerQuiz";
 
 interface CareerGoal {
   id: string;
@@ -23,20 +24,12 @@ interface Interest {
   icon: string;
 }
 
-interface Message {
-  role: "user" | "ai";
-  content: string;
-}
-
 export default function Onboarding() {
   const [step, setStep] = useState<number>(1);
   const [selectedGoal, setSelectedGoal] = useState<string>("");
   const [selectedLevel, setSelectedLevel] = useState<string>("");
   const [selectedInterests, setSelectedInterests] = useState<string[]>([]);
   const [showAIChat, setShowAIChat] = useState<boolean>(false);
-  const [aiMessages, setAiMessages] = useState<Message[]>([]);
-  const [userMessage, setUserMessage] = useState<string>("");
-  const [isAIThinking, setIsAIThinking] = useState<boolean>(false);
 
   const careerGoals: CareerGoal[] = [
     {
@@ -124,40 +117,9 @@ export default function Onboarding() {
   const handleGoalSelect = (goalId: string): void => {
     if (goalId === "ai-help") {
       setShowAIChat(true);
-      setAiMessages([
-        {
-          role: "ai",
-          content:
-            "Hi! I'm your AI career advisor. Let me help you find the perfect tech path. Tell me — what interests you most about technology? What kind of problems do you want to solve?",
-        },
-      ]);
     } else {
       setSelectedGoal(goalId);
     }
-  };
-
-  const handleSendMessage = async (): Promise<void> => {
-    if (!userMessage.trim()) return;
-    const newMessages: Message[] = [...aiMessages, { role: "user", content: userMessage }];
-    setAiMessages(newMessages);
-    setUserMessage("");
-    setIsAIThinking(true);
-
-    setTimeout(() => {
-      const responses: string[] = [
-        "Based on what you've told me, I think Frontend Development could be a great fit! You'd get to create visual, interactive experiences. Would you like to explore this path?",
-        "Your interests align well with Data Science! You'd work with data, analytics, and AI. This field is growing rapidly in Africa. Shall we dive deeper?",
-        "It sounds like Product Design might be perfect for you! You'd combine creativity with problem-solving. Want to learn more about this career?",
-      ];
-      setAiMessages([
-        ...newMessages,
-        {
-          role: "ai",
-          content: responses[Math.floor(Math.random() * responses.length)],
-        },
-      ]);
-      setIsAIThinking(false);
-    }, 1500);
   };
 
   const handleAIRecommendation = (recommendation: string): void => {
@@ -249,65 +211,14 @@ export default function Onboarding() {
               </div>
             </div>
 
-            {/* Messages — scrollable */}
-            <div className="flex-1 overflow-y-auto p-4 sm:p-6 space-y-3 min-h-0">
-              {aiMessages.map((msg, idx) => (
-                <div key={idx} className={`flex ${msg.role === "user" ? "justify-end" : "justify-start"}`}>
-                  <div className={`max-w-[80%] px-4 py-3 rounded-2xl text-sm leading-relaxed ${
-                    msg.role === "user"
-                      ? "bg-indigo-600 text-white"
-                      : "bg-slate-100 text-slate-900"
-                  }`}>
-                    {msg.content}
-                  </div>
-                </div>
-              ))}
-              {isAIThinking && (
-                <div className="flex justify-start">
-                  <div className="bg-slate-100 px-4 py-3 rounded-2xl">
-                    <div className="flex gap-1">
-                      {[0, 0.1, 0.2].map((delay, i) => (
-                        <div key={i} className="w-2 h-2 bg-slate-400 rounded-full animate-bounce"
-                          style={{ animationDelay: `${delay}s` }} />
-                      ))}
-                    </div>
-                  </div>
-                </div>
-              )}
-            </div>
-
-            {/* Input footer — always visible */}
-            <div className="p-4 sm:p-6 border-t border-slate-200 flex-shrink-0">
-              <div className="flex flex-wrap gap-2 mb-3">
-                <button onClick={() => handleAIRecommendation("frontend")}
-                  className="px-3 py-1.5 bg-indigo-50 text-indigo-600 rounded-lg text-xs font-medium hover:bg-indigo-100 transition-colors">
-                  Choose Frontend
-                </button>
-                <button onClick={() => handleAIRecommendation("data-science")}
-                  className="px-3 py-1.5 bg-indigo-50 text-indigo-600 rounded-lg text-xs font-medium hover:bg-indigo-100 transition-colors">
-                  Choose Data Science
-                </button>
-                <button onClick={() => handleAIRecommendation("designer")}
-                  className="px-3 py-1.5 bg-indigo-50 text-indigo-600 rounded-lg text-xs font-medium hover:bg-indigo-100 transition-colors">
-                  Choose Design
-                </button>
-              </div>
-              <div className="flex gap-2">
-                <input
-                  type="text"
-                  value={userMessage}
-                  onChange={(e) => setUserMessage(e.target.value)}
-                  onKeyDown={(e) => e.key === "Enter" && handleSendMessage()}
-                  placeholder="Tell me about your interests..."
-                  className="flex-1 px-4 py-2.5 border border-slate-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
-                />
-                <button
-                  onClick={handleSendMessage}
-                  className="px-4 py-2.5 bg-indigo-600 text-white rounded-xl text-sm font-medium hover:bg-indigo-700 transition-colors"
-                >
-                  Send
-                </button>
-              </div>
+            <div className="flex-1 overflow-y-auto p-4 sm:p-6 min-h-0">
+              <CareerQuiz
+                onPick={(track) =>
+                  handleAIRecommendation(
+                    track === "Web Development" ? "frontend" : track === "UI/UX Design" ? "designer" : "data-science"
+                  )
+                }
+              />
             </div>
           </div>
         )}

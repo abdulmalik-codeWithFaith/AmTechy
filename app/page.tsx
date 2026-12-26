@@ -79,7 +79,6 @@ const TEAM = [
     bio: "A passionate software engineer and entrepreneur from the University of Ibadan. Abdulrosheed built AmTechy from the ground up with one mission: to make world-class tech education accessible to every African learner. Combining deep technical expertise with a vision for inclusive learning, he leads product development, strategy, and growth.",
     initials: "AA",
     badges: ["Full-Stack Dev", "Entrepreneur", "UI/UX", "EdTech"],
-    social: { github: "#", linkedin: "#", twitter: "#" },
   },
 ];
 
@@ -169,7 +168,7 @@ export default function HomePage(){
                 transition={{ duration: 0.6, delay: 0.2 }}
                 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-gray-900 leading-tight"
               >
-                Find Your Tech Career Path with AI
+                Learn Tech Step by Step, with AI Help
               </motion.h1>
               <motion.p 
                 initial={{ opacity: 0, y: 20 }}
@@ -177,7 +176,7 @@ export default function HomePage(){
                 transition={{ duration: 0.6, delay: 0.3 }}
                 className="text-base sm:text-lg lg:text-xl text-gray-600 leading-relaxed"
               >
-                Learn tech the smart way guided by AI or real tutors. Start your journey from beginner to professional with personalized learning paths.
+                Watch easy lessons, ask the AI Tutor when you are stuck, or book a real tutor.
               </motion.p>
               <motion.div 
                 initial={{ opacity: 0, y: 20 }}
@@ -188,7 +187,7 @@ export default function HomePage(){
                 <Link href="/register">
                   <button className="bg-[#1e40af] text-white px-6 sm:px-8 py-3 sm:py-4 rounded-xl hover:bg-blue-700 transition font-semibold text-sm sm:text-lg shadow-lg hover:shadow-xl w-full sm:w-auto">Get Started Free</button>
                 </Link>
-                <Link href="/login">
+                <Link href="/career-quiz">
                   <button className="bg-white text-[#1e40af] border-2 border-[#1e40af] px-6 sm:px-8 py-3 sm:py-4 rounded-xl hover:bg-[#1e40af] hover:text-white transition font-semibold text-sm sm:text-lg w-full sm:w-auto">Take Career Quiz</button>
                 </Link>
               </motion.div>
@@ -251,20 +250,20 @@ export default function HomePage(){
             className="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-8 text-center"
           >
             <motion.div variants={staggerItem}>
-              <div className="text-2xl sm:text-4xl font-bold text-[#1e40af] mb-2">10,000+</div>
-              <div className="text-gray-600 font-medium text-xs sm:text-sm">Active Learners</div>
+              <div className="text-2xl sm:text-4xl font-bold text-[#1e40af] mb-2">Free</div>
+              <div className="text-gray-600 font-medium text-xs sm:text-sm">to start</div>
             </motion.div>
             <motion.div variants={staggerItem}>
-              <div className="text-2xl sm:text-4xl font-bold text-[#7c3aed] mb-2">50+</div>
-              <div className="text-gray-600 font-medium text-xs sm:text-sm">Learning Tracks</div>
+              <div className="text-2xl sm:text-4xl font-bold text-[#7c3aed] mb-2">AI Tutor</div>
+              <div className="text-gray-600 font-medium text-xs sm:text-sm">on every lesson</div>
             </motion.div>
             <motion.div variants={staggerItem}>
-              <div className="text-2xl sm:text-4xl font-bold text-[#1e40af] mb-2">200+</div>
-              <div className="text-gray-600 font-medium text-xs sm:text-sm">Expert Tutors</div>
+              <div className="text-2xl sm:text-4xl font-bold text-[#1e40af] mb-2">Real Tutors</div>
+              <div className="text-gray-600 font-medium text-xs sm:text-sm">you can book</div>
             </motion.div>
             <motion.div variants={staggerItem}>
-              <div className="text-2xl sm:text-4xl font-bold text-[#1e40af] mb-2">95%</div>
-              <div className="text-gray-600 font-medium text-xs sm:text-sm">Success Rate</div>
+              <div className="text-2xl sm:text-4xl font-bold text-[#1e40af] mb-2">Certificate</div>
+              <div className="text-gray-600 font-medium text-xs sm:text-sm">when you finish</div>
             </motion.div>
           </motion.div>
         </div>
@@ -277,8 +276,8 @@ export default function HomePage(){
             {...fadeInUp}
             className="text-center mb-10 sm:mb-16"
           >
-            <h2 className="text-2xl sm:text-4xl font-bold text-gray-900 mb-2 sm:mb-4">The Problem We Solve</h2>
-            <p className="text-base sm:text-xl text-gray-600 max-w-3xl mx-auto">Many aspiring tech professionals face the same challenge</p>
+            <h2 className="text-2xl sm:text-4xl font-bold text-gray-900 mb-2 sm:mb-4">Why Learning Tech Feels Hard</h2>
+            <p className="text-base sm:text-xl text-gray-600 max-w-3xl mx-auto">Many beginners have these problems</p>
           </motion.div>
           <motion.div 
             variants={staggerContainer}
@@ -294,7 +293,7 @@ export default function HomePage(){
                 </svg>
               </div>
               <h3 className="text-lg sm:text-xl font-bold text-gray-900 mb-2 sm:mb-3">Don't Know Where to Start</h3>
-              <p className="text-sm sm:text-base text-gray-600">With hundreds of tech careers available, beginners feel overwhelmed and confused about which path to choose.</p>
+              <p className="text-sm sm:text-base text-gray-600">There are many tech jobs, and it is hard to know which one to pick.</p>
             </motion.div>
             <motion.div variants={staggerItem} className="bg-white p-6 sm:p-8 rounded-2xl shadow-sm hover:shadow-lg transition">
               <div className="w-14 sm:w-16 h-14 sm:h-16 bg-orange-100 rounded-full flex items-center justify-center mb-4 sm:mb-6">
@@ -302,8 +301,8 @@ export default function HomePage(){
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"></path>
                 </svg>
               </div>
-              <h3 className="text-lg sm:text-xl font-bold text-gray-900 mb-2 sm:mb-3">Unstructured Learning</h3>
-              <p className="text-sm sm:text-base text-gray-600">Random YouTube tutorials and scattered resources lead to gaps in knowledge and wasted time.</p>
+              <h3 className="text-lg sm:text-xl font-bold text-gray-900 mb-2 sm:mb-3">No Clear Order</h3>
+              <p className="text-sm sm:text-base text-gray-600">Jumping between random videos wastes time and leaves gaps.</p>
             </motion.div>
             <motion.div variants={staggerItem} className="bg-white p-6 sm:p-8 rounded-2xl shadow-sm hover:shadow-lg transition">
               <div className="w-14 sm:w-16 h-14 sm:h-16 bg-yellow-100 rounded-full flex items-center justify-center mb-4 sm:mb-6">
@@ -311,8 +310,8 @@ export default function HomePage(){
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
                 </svg>
               </div>
-              <h3 className="text-lg sm:text-xl font-bold text-gray-900 mb-2 sm:mb-3">Lack of Guidance</h3>
-              <p className="text-sm sm:text-base text-gray-600">Learning alone without mentorship or feedback makes it hard to stay motivated and track progress.</p>
+              <h3 className="text-lg sm:text-xl font-bold text-gray-900 mb-2 sm:mb-3">No One to Ask</h3>
+              <p className="text-sm sm:text-base text-gray-600">When you learn alone, it is easy to get stuck and give up.</p>
             </motion.div>
           </motion.div>
         </div>
@@ -325,8 +324,8 @@ export default function HomePage(){
             {...fadeInUp}
             className="text-center mb-10 sm:mb-16"
           >
-            <h2 className="text-2xl sm:text-4xl font-bold text-gray-900 mb-2 sm:mb-4">How AmTechy Helps You Succeed</h2>
-            <p className="text-base sm:text-xl text-gray-600 max-w-3xl mx-auto">A simple, proven approach to launch your tech career</p>
+            <h2 className="text-2xl sm:text-4xl font-bold text-gray-900 mb-2 sm:mb-4">How AmTechy Helps You</h2>
+            <p className="text-base sm:text-xl text-gray-600 max-w-3xl mx-auto">A simple way to start learning tech</p>
           </motion.div>
           <motion.div 
             variants={staggerContainer}
@@ -341,8 +340,8 @@ export default function HomePage(){
             >
               <div className="bg-gradient-to-br from-[#1e40af] to-blue-600 text-white p-6 sm:p-8 rounded-2xl shadow-lg">
                 <div className="w-10 sm:w-12 h-10 sm:h-12 bg-white/20 rounded-full flex items-center justify-center mb-4 sm:mb-6 text-xl sm:text-2xl font-bold">1</div>
-                <h3 className="text-lg sm:text-2xl font-bold mb-3 sm:mb-4">AI Career Recommendation</h3>
-                <p className="text-blue-100 mb-4 sm:mb-6 text-sm sm:text-base">Take our smart career quiz and let AI analyze your interests, skills, and goals to recommend the perfect tech path for you.</p>
+                <h3 className="text-lg sm:text-2xl font-bold mb-3 sm:mb-4">AI Career Quiz</h3>
+                <p className="text-blue-100 mb-4 sm:mb-6 text-sm sm:text-base">Answer 5 easy questions and the AI suggests a path for you.</p>
                 <Image src={Ai} alt="AI Analysis" className="rounded-lg"/>
               </div>
             </motion.div>
@@ -352,8 +351,8 @@ export default function HomePage(){
             >
               <div className="bg-gradient-to-br from-[#7c3aed] to-purple-600 text-white p-6 sm:p-8 rounded-2xl shadow-lg">
                 <div className="w-10 sm:w-12 h-10 sm:h-12 bg-white/20 rounded-full flex items-center justify-center mb-4 sm:mb-6 text-xl sm:text-2xl font-bold">2</div>
-                <h3 className="text-lg sm:text-2xl font-bold mb-3 sm:mb-4">Structured Learning Tracks</h3>
-                <p className="text-purple-100 mb-4 sm:mb-6 text-sm sm:text-base">Follow step-by-step curriculum designed by industry experts. Each track takes you from beginner to job-ready professional.</p>
+                <h3 className="text-lg sm:text-2xl font-bold mb-3 sm:mb-4">Lessons in Order</h3>
+                <p className="text-purple-100 mb-4 sm:mb-6 text-sm sm:text-base">Follow each course lesson by lesson, starting from the basics.</p>
                 <Image src={Tracks} alt="Learning Path" className="rounded-lg"/>
               </div>
             </motion.div>
@@ -364,7 +363,7 @@ export default function HomePage(){
               <div className="bg-gradient-to-br from-[#10b981] to-green-600 text-white p-6 sm:p-8 rounded-2xl shadow-lg">
                 <div className="w-10 sm:w-12 h-10 sm:h-12 bg-white/20 rounded-full flex items-center justify-center mb-4 sm:mb-6 text-xl sm:text-2xl font-bold">3</div>
                 <h3 className="text-lg sm:text-2xl font-bold mb-3 sm:mb-4">Learn with AI or Tutors</h3>
-                <p className="text-green-100 mb-4 sm:mb-6 text-sm sm:text-base">Get instant help from our AI tutor 24/7, or book sessions with experienced human tutors for personalized guidance.</p>
+                <p className="text-green-100 mb-4 sm:mb-6 text-sm sm:text-base">Ask the AI Tutor at any time, or book a session with a real tutor.</p>
                 <Image src={Tutor} alt="Tutoring" className="rounded-lg"/>
               </div>
             </motion.div>
@@ -380,7 +379,7 @@ export default function HomePage(){
             className="text-center mb-10 sm:mb-16"
           >
             <h2 className="text-2xl sm:text-4xl font-bold text-gray-900 mb-2 sm:mb-4">Choose Your Learning Track</h2>
-            <p className="text-base sm:text-xl text-gray-600 max-w-3xl mx-auto">Explore our most popular career paths and start learning today</p>
+            <p className="text-base sm:text-xl text-gray-600 max-w-3xl mx-auto">Pick a path and start today</p>
           </motion.div>
           <motion.div 
             variants={staggerContainer}
@@ -391,9 +390,9 @@ export default function HomePage(){
           >
             {/* Track Cards */}
             {[
-              { color: "from-blue-500 to-blue-700", icon: "M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4", badge: "Beginner Friendly", title: "Web Development", desc: "Build modern websites and web applications using HTML, CSS, JavaScript, React, and Node.js.", career: "Developer", color_text: "text-[#1e40af]", color_bg: "bg-[#1e40af]", color_badge: "bg-blue-100 text-blue-700" },
-              { color: "from-purple-500 to-pink-600", icon: "M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01", badge: "Creative", title: "UI/UX Design", desc: "Create beautiful, user-friendly interfaces using Figma, Adobe XD, and design thinking principles.", career: "Designer", color_text: "text-[#7c3aed]", color_bg: "bg-[#7c3aed]", color_badge: "bg-purple-100 text-purple-700" },
-              { color: "from-green-500 to-teal-600", icon: "M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z", badge: "High Demand", title: "Data Analytics", desc: "Master data analysis, visualization, and insights using Python, SQL, Excel, and Power BI.", career: "Analyst", color_text: "text-[#10b981]", color_bg: "bg-[#10b981]", color_badge: "bg-green-100 text-green-700" },
+              { color: "from-blue-500 to-blue-700", icon: "M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4", badge: "Beginner Friendly", title: "Web Development", desc: "Learn to build websites with HTML, CSS, JavaScript and React.", career: "Developer", color_text: "text-[#1e40af]", color_bg: "bg-[#1e40af]", color_badge: "bg-blue-100 text-blue-700" },
+              { color: "from-purple-500 to-pink-600", icon: "M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01", badge: "Creative", title: "UI/UX Design", desc: "Learn to design screens that look good and are easy to use.", career: "Designer", color_text: "text-[#7c3aed]", color_bg: "bg-[#7c3aed]", color_badge: "bg-purple-100 text-purple-700" },
+              { color: "from-green-500 to-teal-600", icon: "M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z", badge: "High Demand", title: "Data Analytics", desc: "Learn to read data and explain it with Excel, SQL and Python.", career: "Analyst", color_text: "text-[#10b981]", color_bg: "bg-[#10b981]", color_badge: "bg-green-100 text-green-700" },
             ].map((track, idx) => (
               <motion.div
                 key={idx}
@@ -434,7 +433,7 @@ export default function HomePage(){
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path>
               </svg>
               <h3 className="text-lg sm:text-2xl font-bold mb-2 sm:mb-3">More Tracks Coming Soon</h3>
-              <p className="text-blue-100 mb-4 sm:mb-6 text-xs sm:text-base">Cloud Computing, DevOps, AI/ML, Blockchain, and more!</p>
+              <p className="text-blue-100 mb-4 sm:mb-6 text-xs sm:text-base">We are adding more courses.</p>
               <Link href="/register">
                 <button className="bg-white text-[#1e40af] px-4 sm:px-6 py-2 sm:py-3 rounded-lg hover:bg-gray-100 transition font-semibold text-xs sm:text-base">Get Notified</button>
               </Link>
@@ -450,23 +449,21 @@ export default function HomePage(){
             {...fadeInUp}
             className="text-center mb-10 sm:mb-16"
           >
-            <h2 className="text-2xl sm:text-4xl font-bold text-gray-900 mb-2 sm:mb-4">Powerful Features to Accelerate Your Learning</h2>
-            <p className="text-base sm:text-xl text-gray-600 max-w-3xl mx-auto">Everything you need to go from beginner to job-ready professional</p>
+            <h2 className="text-2xl sm:text-4xl font-bold text-gray-900 mb-2 sm:mb-4">What You Get</h2>
+            <p className="text-base sm:text-xl text-gray-600 max-w-3xl mx-auto">Tools to help you learn</p>
           </motion.div>
           <motion.div 
             variants={staggerContainer}
             initial="hidden"
             whileInView="show"
             viewport={{ once: true }}
-            className="grid md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-8"
+            className="grid md:grid-cols-2 lg:grid-cols-2 gap-4 sm:gap-8"
           >
             {[
-              { title: "AI Tutor 24/7", desc: "Get instant answers to your coding questions, debug errors, and receive personalized explanations anytime, anywhere.", color: "from-blue-50 to-blue-100", icon_bg: "bg-[#1e40af]" },
-              { title: "Expert Human Tutors", desc: "Book 1-on-1 sessions with experienced professionals for personalized mentorship and career guidance.", color: "from-purple-50 to-purple-100", icon_bg: "bg-[#7c3aed]" },
-              { title: "Interactive Code Playground", desc: "Practice coding directly in your browser with real-time feedback and instant code execution.", color: "from-green-50 to-green-100", icon_bg: "bg-[#10b981]" },
-              { title: "Job Board Access", desc: "Connect with hiring companies and access exclusive job opportunities tailored to your skill level.", color: "from-orange-50 to-orange-100", icon_bg: "bg-orange-600" },
-              { title: "Gamified Learning", desc: "Earn points, badges, and certificates as you progress. Compete with peers on leaderboards.", color: "from-pink-50 to-pink-100", icon_bg: "bg-pink-600" },
-              { title: "Real-World Projects", desc: "Build portfolio-worthy projects that demonstrate your skills to potential employers.", color: "from-indigo-50 to-indigo-100", icon_bg: "bg-indigo-600" },
+              { title: "AI Tutor 24/7", desc: "Ask questions and get simple explanations at any time.", color: "from-blue-50 to-blue-100", icon_bg: "bg-[#1e40af]" },
+              { title: "Real Tutors", desc: "Book a one-on-one session when you want a person to help.", color: "from-purple-50 to-purple-100", icon_bg: "bg-[#7c3aed]" },
+              { title: "Jobs Page", desc: "See job openings in one place.", color: "from-orange-50 to-orange-100", icon_bg: "bg-orange-600" },
+              { title: "Certificates", desc: "Get a certificate when you finish a course.", color: "from-indigo-50 to-indigo-100", icon_bg: "bg-indigo-600" },
             ].map((feature, idx) => (
               <motion.div
                 key={idx}
@@ -494,7 +491,7 @@ export default function HomePage(){
             className="text-center mb-10 sm:mb-16"
           >
             <h2 className="text-2xl sm:text-4xl lg:text-5xl font-bold mb-2 sm:mb-4">How It Works</h2>
-            <p className="text-base sm:text-xl text-blue-100 max-w-3xl mx-auto">Your journey from beginner to professional in 4 simple steps</p>
+            <p className="text-base sm:text-xl text-blue-100 max-w-3xl mx-auto">Start in 4 easy steps</p>
           </motion.div>
           <motion.div 
             variants={staggerContainer}
@@ -503,7 +500,7 @@ export default function HomePage(){
             viewport={{ once: true }}
             className="grid md:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-8"
           >
-            {["Take Career Quiz", "Get Personalized Path", "Learn & Practice", "Land Your Job"].map((step, idx) => (
+            {["Take Career Quiz", "See Your Path", "Learn and Practise", "Apply for Jobs"].map((step, idx) => (
               <motion.div 
                 key={idx}
                 variants={staggerItem}
@@ -513,10 +510,10 @@ export default function HomePage(){
                 <div className="bg-white/10 backdrop-blur-sm p-4 sm:p-6 rounded-2xl">
                   <h3 className="text-lg sm:text-xl font-bold mb-2 sm:mb-3">{step}</h3>
                   <p className="text-blue-100 text-xs sm:text-base">
-                    {idx === 0 && "Answer questions about your interests, skills, and goals. Our AI analyzes your responses."}
-                    {idx === 1 && "Receive AI-recommended learning tracks matched to your profile and career aspirations."}
-                    {idx === 2 && "Follow structured curriculum, complete projects, and get help from AI or human tutors."}
-                    {idx === 3 && "Build portfolio, earn certificates, and apply to jobs through our exclusive job board."}
+                    {idx === 0 && "Answer 5 easy questions about what you enjoy."}
+                    {idx === 1 && "The AI suggests the path that fits you."}
+                    {idx === 2 && "Watch lessons, try the code, and ask for help when you need it."}
+                    {idx === 3 && "Get your certificate and look at openings on our jobs page."}
                   </p>
                 </div>
               </motion.div>
@@ -543,8 +540,8 @@ export default function HomePage(){
             {...fadeInUp}
             className="text-center mb-10 sm:mb-16"
           >
-            <h2 className="text-2xl sm:text-4xl font-bold text-gray-900 mb-2 sm:mb-4">Success Stories from Our Learners</h2>
-            <p className="text-base sm:text-xl text-gray-600 max-w-3xl mx-auto">Real people, real results, real career transformations</p>
+            <h2 className="text-2xl sm:text-4xl font-bold text-gray-900 mb-2 sm:mb-4">What Our Learners Say</h2>
+            <p className="text-base sm:text-xl text-gray-600 max-w-3xl mx-auto">Stories from people who learned with us</p>
           </motion.div>
           <motion.div 
             variants={staggerContainer}
@@ -603,13 +600,6 @@ export default function HomePage(){
                   <div style={{ width: 100, height: 100, borderRadius: 20, background: "linear-gradient(135deg, #4f46e5, #7c3aed)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "2.25rem", fontWeight: 800, color: "white", marginBottom: 16, fontFamily: "Bricolage Grotesque, sans-serif", boxShadow: "0 20px 50px rgba(99,102,241,0.3)" }}>
                     {member.initials}
                   </div>
-                  <div style={{ display: "flex", gap: 8 }}>
-                    {Object.entries(member.social).map(([platform]) => (
-                      <div key={platform} style={{ width: 34, height: 34, borderRadius: 9, background: "rgba(255,255,255,0.06)", border: "1px solid rgba(255,255,255,0.1)", display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer" }}>
-                        <i className={`fa-brands fa-${platform}`} style={{ color: "rgba(241,241,245,0.45)", fontSize: "0.85rem" }} />
-                      </div>
-                    ))}
-                  </div>
                 </div>
 
                 {/* Info */}
@@ -653,7 +643,7 @@ export default function HomePage(){
           className="max-w-4xl mx-auto text-center"
         >
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold mb-4 sm:mb-6">Start Your Tech Journey Today</h2>
-          <p className="text-base sm:text-xl text-blue-100 mb-6 sm:mb-8 max-w-2xl mx-auto">Join thousands of African learners who are transforming their careers with AI-powered guidance and expert mentorship.</p>
+          <p className="text-base sm:text-xl text-blue-100 mb-6 sm:mb-8 max-w-2xl mx-auto">Create your free account and start your first lesson today.</p>
           <motion.div 
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -664,7 +654,7 @@ export default function HomePage(){
             <Link href="/register">
               <button className="bg-white text-[#1e40af] px-6 sm:px-10 py-3 sm:py-4 rounded-xl hover:bg-gray-100 transition font-bold text-base sm:text-lg shadow-xl w-full sm:w-auto">Get Started Free</button>
             </Link>
-            <Link href="/login">
+            <Link href="/career-quiz">
               <button className="bg-transparent border-2 border-white text-white px-6 sm:px-10 py-3 sm:py-4 rounded-xl hover:bg-white hover:text-[#1e40af] transition font-bold text-base sm:text-lg w-full sm:w-auto">Take Career Quiz</button>
             </Link>
           </motion.div>
@@ -679,22 +669,20 @@ export default function HomePage(){
               <div className="flex items-center space-x-2 mb-4">
                 <Image src={Logo} width={150} alt="logo" />
               </div>
-              <p className="text-gray-400 mb-4 sm:mb-6 max-w-sm text-xs sm:text-base">Empowering African learners to launch successful tech careers through AI-powered guidance and expert mentorship.</p>
+              <p className="text-gray-400 mb-4 sm:mb-6 max-w-sm text-xs sm:text-base">Helping African beginners learn tech, with AI and real tutors.</p>
             </div>
             <div>
               <h4 className="text-white font-bold mb-4 text-sm sm:text-base">Platform</h4>
               <ul className="space-y-2 text-xs sm:text-sm">
-                <li><a href="#" className="hover:text-[#1e40af] transition">Learning Tracks</a></li>
-                <li><a href="#" className="hover:text-[#1e40af] transition">AI Tutor</a></li>
-                <li><a href="#" className="hover:text-[#1e40af] transition">Job Board</a></li>
+                <li><a href="#tracks" className="hover:text-[#1e40af] transition">Learning Tracks</a></li>
+                <li><Link href="/courses" className="hover:text-[#1e40af] transition">AI Tutor</Link></li>
+                <li><Link href="/jobs" className="hover:text-[#1e40af] transition">Jobs</Link></li>
               </ul>
             </div>
             <div>
               <h4 className="text-white font-bold mb-4 text-sm sm:text-base">Company</h4>
               <ul className="space-y-2 text-xs sm:text-sm">
                 <li><Link href="/about-us" className="hover:text-[#1e40af] transition">About Us</Link></li>
-                <li><a href="#" className="hover:text-[#1e40af] transition">Blog</a></li>
-                <li><a href="#" className="hover:text-[#1e40af] transition">Careers</a></li>
               </ul>
             </div>
             <div>
@@ -707,7 +695,7 @@ export default function HomePage(){
             </div>
           </div>
           <div className="border-t border-gray-800 pt-6 sm:pt-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs sm:text-sm text-gray-400">
-            <p>&copy; 2025 AmTechy. All rights reserved.</p>
+            <p>&copy; {new Date().getFullYear()} AmTechy. All rights reserved.</p>
             <p>Design by Abdulmalik with <i className="fa-solid fa-heart text-red-500"></i></p>
           </div>
         </div>
