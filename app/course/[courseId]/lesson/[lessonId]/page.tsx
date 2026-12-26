@@ -2,6 +2,8 @@
 
 import { useState, useEffect, useRef } from "react";
 import { useRouter, useParams } from "next/navigation";
+import ReactMarkdown from "react-markdown";
+import remarkGfm from "remark-gfm";
 import { auth, db } from "@/lib/firebase";
 import { onAuthStateChanged } from "firebase/auth";
 import {
@@ -59,15 +61,25 @@ export default function LessonPlayer() {
   const [isAIThinking, setIsAIThinking] = useState(false);
   const [aiError, setAiError] = useState<string | null>(null);
   const [isCompleting, setIsCompleting] = useState(false); // ✅ ADDED — prevent double clicks
-  const messagesEndRef = useRef<HTMLDivElement>(null);
+  const chatRef = useRef<HTMLDivElement>(null);
+  const followRef = useRef(false); // true while we are still moving the chat for a new question
 
-  const scrollToBottom = () => {
-    messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
-  };
-
+  // Scroll only the chat box (never the whole page). Move the new question
+  // to the top, then stay still so the student can read the answer.
   useEffect(() => {
-    scrollToBottom();
-  }, [aiMessages, isAIThinking]);
+    const box = chatRef.current;
+    if (!box || !followRef.current) return;
+
+    const questions = box.querySelectorAll<HTMLElement>('[data-role="user"]');
+    const question = questions[questions.length - 1];
+    if (!question) return;
+
+    const target =
+      box.scrollTop + question.getBoundingClientRect().top - box.getBoundingClientRect().top - 12;
+    box.scrollTop = target;
+
+    if (box.scrollTop >= target - 1) followRef.current = false;
+  }, [aiMessages, showAIChat]);
 
   useEffect(() => {
     const unsubscribe = onAuthStateChanged(auth, async (user) => {
@@ -227,6 +239,7 @@ export default function LessonPlayer() {
       ...aiMessages,
       { role: "user", content: userMessage },
     ];
+    followRef.current = true;
     setAiMessages(newMessages);
     setUserMessage("");
     setIsAIThinking(true);
@@ -258,13 +271,13 @@ export default function LessonPlayer() {
           const { done, value } = await reader.read();
           if (done) break;
 
-          const chunk = decoder.decode(value);
+          const chunk = decoder.decode(value, { stream: true });
           aiResponse += chunk;
 
           setAiMessages((prev) => {
             const updatedMessages = [...prev];
             if (updatedMessages[updatedMessages.length - 1]?.role === "assistant") {
-              updatedMessages[updatedMessages.length - 1].content = aiResponse;
+              updatedMessages[updatedMessages.length - 1] = { role: "assistant", content: aiResponse };
             } else {
               updatedMessages.push({ role: "assistant", content: aiResponse });
             }
@@ -476,10 +489,10 @@ export default function LessonPlayer() {
           </div>
 
           {/* Right: AI Chat & Course Outline */}
-          <div className="lg:col-span-1 space-y-6">
+          <div className="lg:col-span-1 space-y-6 lg:sticky lg:top-24 lg:self-start lg:max-h-[calc(100vh-7rem)] lg:overflow-y-auto">
             {/* AI Chat */}
             {showAIChat && (
-              <div className="bg-white rounded-xl shadow-sm border border-slate-100 flex flex-col h-[600px]">
+              <div className="fixed inset-0 z-40 bg-white flex flex-col lg:static lg:h-[calc(100vh-7rem)] lg:rounded-xl lg:shadow-sm lg:border lg:border-slate-100">
                 <div className="p-4 border-b border-slate-100 bg-indigo-50 flex items-center gap-2 rounded-t-xl">
                   <div className="w-8 h-8 bg-indigo-100 rounded-full flex items-center justify-center text-indigo-600">
                     <i className="fa-solid fa-robot"></i>
@@ -488,9 +501,21 @@ export default function LessonPlayer() {
                     <h3 className="font-bold text-sm text-slate-900">AI Tutor</h3>
                     <p className="text-xs text-slate-500">Ask me anything!</p>
                   </div>
+                  <button
+                    onClick={() => setShowAIChat(false)}
+                    aria-label="Close AI Tutor"
+                    className="ml-auto w-8 h-8 rounded-lg text-slate-500 hover:bg-indigo-100"
+                  >
+                    <i className="fa-solid fa-xmark"></i>
+                  </button>
                 </div>
 
-                <div className="flex-1 p-4 overflow-y-auto space-y-4 bg-slate-50">
+                <div
+                  ref={chatRef}
+                  onWheel={() => (followRef.current = false)}
+                  onTouchStart={() => (followRef.current = false)}
+                  className="flex-1 min-h-0 p-4 overflow-y-auto overscroll-contain space-y-4 bg-slate-50"
+                >
                   {aiMessages.length === 0 ? (
                     <div className="text-center text-slate-500 text-sm mt-8">
                       <i className="fa-solid fa-comments text-3xl mb-2 opacity-50"></i>
@@ -500,22 +525,29 @@ export default function LessonPlayer() {
                     aiMessages.map((msg, idx) => (
                       <div
                         key={idx}
+                        data-role={msg.role}
                         className={`flex ${msg.role === "user" ? "justify-end" : "justify-start"}`}
                       >
                         <div
-                          className={`max-w-[80%] px-4 py-3 rounded-2xl break-words ${
+                          className={`min-w-0 px-4 py-3 rounded-2xl break-words text-[15px] leading-relaxed ${
                             msg.role === "user"
-                              ? "bg-indigo-600 text-white"
-                              : "bg-white text-slate-900 border border-slate-200"
+                              ? "max-w-[85%] bg-indigo-600 text-white whitespace-pre-wrap"
+                              : "w-full bg-white text-slate-900 border border-slate-200"
                           }`}
                         >
-                          {msg.content}
+                          {msg.role === "user" ? (
+                            msg.content
+                          ) : (
+                            <div className="space-y-3 [&_h1]:font-bold [&_h2]:font-bold [&_h3]:font-bold [&_ul]:list-disc [&_ul]:pl-5 [&_ol]:list-decimal [&_ol]:pl-5 [&_li]:mt-1 [&_a]:text-indigo-600 [&_a]:underline [&_code]:font-mono [&_code]:text-[13px] [&_code]:bg-slate-100 [&_code]:rounded [&_code]:px-1 [&_pre]:bg-slate-900 [&_pre]:text-slate-100 [&_pre]:rounded-lg [&_pre]:p-3 [&_pre]:overflow-x-auto [&_pre_code]:bg-transparent [&_pre_code]:p-0 [&_table]:block [&_table]:overflow-x-auto [&_th]:border [&_th]:px-2 [&_th]:py-1 [&_td]:border [&_td]:px-2 [&_td]:py-1">
+                              <ReactMarkdown remarkPlugins={[remarkGfm]}>{msg.content}</ReactMarkdown>
+                            </div>
+                          )}
                         </div>
                       </div>
                     ))
                   )}
 
-                  {isAIThinking && (
+                  {isAIThinking && aiMessages[aiMessages.length - 1]?.role === "user" && (
                     <div className="flex justify-start">
                       <div className="bg-white border border-slate-200 px-4 py-3 rounded-2xl">
                         <div className="flex gap-1">
@@ -532,8 +564,6 @@ export default function LessonPlayer() {
                       {aiError}
                     </div>
                   )}
-
-                  <div ref={messagesEndRef} />
                 </div>
 
                 <div className="p-3 border-t border-slate-100">
