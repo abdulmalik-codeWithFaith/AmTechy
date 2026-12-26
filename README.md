@@ -1,89 +1,117 @@
-:
+# AmTechy
 
-🚀 AmTechy – AI-Powered Tech Learning Platform
+AmTechy is a learning platform for beginners who want to get into tech but don't know where to start. It brings courses, an AI tutor and human tutors together in one place.
 
-AmTechy is an AI-powered platform designed to help users discover, learn, and grow in tech. Whether you're a beginner or exploring new career paths, AmTechy guides you with personalized recommendations, curated courses, and interactive learning tools.
+**Live demo:** https://www.amtechy.name.ng
 
-🌍 Live Demo
+## The problem
 
-👉 https://am-techy.vercel.app
+Many beginners don't know which tech skill to choose, and there are so many resources that it is hard to follow a clear path. AmTechy gives them structured courses and help while they learn.
 
-✨ Features
-🤖 AI Career Guide
-Get personalized suggestions on what tech skill fits you best based on your interests.
-📚 Curated Learning Paths
-Access structured courses in:
-Web Development
-Product Design
-Other tech skills
-🎥 Video-Based Learning
-Learn through embedded high-quality video tutorials.
-💬 AI Assistant
-Ask questions and get instant explanations while learning.
-🧑‍🏫 1-on-1 Tutoring (Planned / Optional)
-Connect with tutors for personalized guidance.
-🏆 Certificates
-Earn certificates after completing courses.
-🌐 Community (Planned / Optional)
-Connect with other learners on the platform.
-🧠 Problem AmTechy Solves
+## Features
 
-Many beginners:
+### Learning
+- Courses made up of video lessons
+- Progress tracking
+- Certificates on course completion
+- AI tutor that answers questions about the current lesson
 
-Don’t know which tech skill to choose
-Feel overwhelmed by too many resources
-Lack guidance and structure
+### Support and community
+- Booking one-on-one sessions with tutors (paid by bank transfer)
+- Community posts, groups and friend requests
+- Jobs page
 
-👉 AmTechy solves this by combining AI + structured learning + guidance in one place.
+### Management
+- Tutor application and tutor dashboard
+- Admin dashboard for users, courses, bookings, jobs and announcements
+- Email announcements
 
-🛠️ Tech Stack
-Frontend: Next.js (App Router)
-Styling: Tailwind CSS
-Backend / Auth / DB: Firebase
-Hosting: Vercel
-AI Integration: (your AI setup – OpenAI or other)
-⚙️ Getting Started
-1. Clone the repository
-git clone https://github.com/your-username/amtechy.git
-cd amtechy
-2. Install dependencies
+## Tech stack
+
+| Area | Technology |
+| --- | --- |
+| Framework | Next.js (App Router), React, TypeScript |
+| Styling | Tailwind CSS |
+| Authentication and database | Firebase |
+| AI tutor | FreeAI (OpenAI-compatible API) |
+| Email | Nodemailer with Gmail |
+| Hosting | Vercel |
+
+## Getting started
+
+### Requirements
+- Node.js 20.9 or later
+- A Firebase project
+- A FreeAI API token
+- A Gmail account with an app password (for announcement emails)
+
+### Installation
+
+```bash
+git clone https://github.com/abdulmalik-codeWithFaith/AmTechy.git
+cd AmTechy
 npm install
-3. Run development server
+```
+
+### Environment variables
+
+Create a `.env.local` file in the project root:
+
+```env
+# Firebase
+NEXT_PUBLIC_FIREBASE_API_KEY=
+NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN=
+NEXT_PUBLIC_FIREBASE_PROJECT_ID=
+NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET=
+NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID=
+NEXT_PUBLIC_FIREBASE_APP_ID=
+
+# AI tutor
+FREEAI_API_KEY=
+FREEAI_MODEL=auto/coding:free
+
+# Email
+EMAIL_USER=
+EMAIL_PASSWORD=
+```
+
+### Run the app
+
+```bash
 npm run dev
-4. Open in browser
-http://localhost:3000
-🔐 Environment Variables
+```
 
-Create a .env.local file and add:
+Then open http://localhost:3000.
 
-NEXT_PUBLIC_FIREBASE_API_KEY=your_key
-NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN=your_domain
-NEXT_PUBLIC_FIREBASE_PROJECT_ID=your_project_id
-NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET=your_bucket
-NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID=your_sender_id
-NEXT_PUBLIC_FIREBASE_APP_ID=your_app_id
-📈 Future Improvements
-Remove login barrier (instant AI access like ChatGPT)
-Better SEO for organic traffic
-Custom video hosting instead of only YouTube
-Mobile app version (FlutterFlow or React Native)
-Advanced AI learning assistant
-📢 Marketing Insight
+## Project structure
 
-Users today prefer instant access (no login walls).
-Future updates will focus on giving users value immediately before asking them to sign up.
+```
+app/          Pages and API routes
+  admin/      Admin dashboard
+  api/        AI tutor and email endpoints
+  course/     Course and lesson pages
+  tutor/      Tutor pages
+components/   Shared components
+lib/          Firebase setup and helper functions
+public/       Images and static files
+```
 
-👨‍💻 Author
+## Roadmap
 
-Ademola (Code with Faith)
+- AI career guide that recommends a learning path
+- Let visitors try the platform before signing up
+- Better search engine visibility
+- Our own video hosting in addition to YouTube
+- Mobile app
 
-TikTok: Code with Faith
-Builder of AmTechy
-🤝 Contributing
+## Contributing
 
-Contributions, ideas, and feedback are welcome!
-Feel free to fork the repo and submit a pull request.
+Ideas, feedback and pull requests are welcome.
 
-📄 License
+## Author
 
-This project is open-source and available under the MIT License.
+Built by Abdulrosheed Abdulmalik (Code with Faith).
+
+## License
+
+MIT License

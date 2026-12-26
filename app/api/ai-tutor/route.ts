@@ -1,107 +1,35 @@
-import Anthropic from "@anthropic-ai/sdk";
+import OpenAI from "openai";
 
-const client = new Anthropic({
-  apiKey: process.env.ANTHROPIC_API_KEY,
-});
+const UNAVAILABLE =
+  "Sorry, the AI Tutor is not available right now. Please try again in a moment.";
 
-// Mock responses as fallback
-const getMockResponse = (
-  userMessage: string,
-  courseTitle: string,
-  lessonTitle: string
-): string => {
-  const message = userMessage.toLowerCase();
-
-  if (message.includes("what") || message.includes("explain")) {
-    return `Great question about "${lessonTitle}"! 
-
-In "${courseTitle}", this concept is essential. Let me break it down:
-
-1. **The Foundation**: This is the core principle you need to understand
-2. **How It Works**: It applies practical techniques we've covered
-3. **Why It Matters**: Understanding this helps you solve real problems
-
-Based on our lesson objectives, this is crucial knowledge. Would you like me to explain any specific part in more detail?`;
-  }
-
-  if (message.includes("example") || message.includes("code")) {
-    return `Absolutely! Here's a practical example related to "${lessonTitle}":
-
-\`\`\`javascript
-// Example from ${courseTitle}
-function concept() {
-  // This demonstrates the key principle
-  const result = applyLearning();
-  return result;
-}
-
-// How to use it
-concept();
-\`\`\`
-
-This pattern shows the approach we're studying. Try applying it to your own code!`;
-  }
-
-  if (message.includes("how")) {
-    return `Excellent question about "${lessonTitle}"!
-
-Here's the process step-by-step:
-
-**Step 1**: Start with the foundational concept
-**Step 2**: Apply the practical techniques  
-**Step 3**: Build on each layer of understanding
-**Step 4**: Practice and refine
-
-Each learning objective in this module builds on the previous one. Make sure you're comfortable with each step before moving forward!`;
-  }
-
-  if (message.includes("help") || message.includes("stuck")) {
-    return `Don't worry, I'm here to help with "${lessonTitle}"!
-
-Try these strategies:
-1. **Review the objectives** - Make sure you understand what we're aiming for
-2. **Break it down** - Look at each concept separately  
-3. **Practice** - Work through the code examples provided
-4. **Ask specifically** - Tell me which part is confusing
-
-What specific part of "${lessonTitle}" would you like help with?`;
-  }
-
-  // Default helpful response
-  return `That's a great question about "${lessonTitle}" in ${courseTitle}!
-
-I'm here to help you understand the material better. Feel free to ask me:
-- To explain specific concepts
-- For code examples
-- How topics relate to the course
-- For help with the learning objectives
-
-What would you like to know more about?`;
+const textHeaders = {
+  "Content-Type": "text/plain; charset=utf-8",
+  "Cache-Control": "no-cache",
+  "X-Content-Type-Options": "nosniff",
 };
 
 export async function POST(req: Request) {
+  let body;
   try {
-    const body = await req.json();
-    const { messages, courseTitle, lessonTitle, category } = body;
+    body = await req.json();
+  } catch {
+    return Response.json({ error: "Invalid request" }, { status: 400 });
+  }
 
-    // Validate input
-    if (!messages || !Array.isArray(messages)) {
-      return new Response(
-        JSON.stringify({ error: "Invalid messages format" }),
-        { status: 400 }
-      );
-    }
+  const { messages, courseTitle, lessonTitle, category } = body ?? {};
 
-    // Get the latest user message
-    const latestUserMessage =
-      messages.length > 0 ? messages[messages.length - 1]?.content || "" : "";
+  if (!Array.isArray(messages) || messages.length === 0) {
+    return Response.json({ error: "Invalid messages format" }, { status: 400 });
+  }
 
-    const encoder = new TextEncoder();
+  const apiKey = process.env.FREEAI_API_KEY;
+  if (!apiKey) {
+    console.error("FREEAI_API_KEY is not set");
+    return new Response(UNAVAILABLE, { headers: textHeaders });
+  }
 
-    // Try to use real API first
-    if (process.env.ANTHROPIC_API_KEY) {
-      try {
-        const systemPrompt = `You are a friendly and knowledgeable AI Tutor for an online learning platform.
+  const systemPrompt = `You are a friendly and knowledgeable AI Tutor for an online learning platform.
 
 Course: ${courseTitle || "General Course"}
 Category: ${category || "General"}
@@ -118,137 +46,54 @@ Instructions:
 - Provide step-by-step explanations when teaching complex concepts.
 - Always be concise and direct - don't repeat information.`;
 
-        // Convert messages to Anthropic format
-        const anthropicMessages = messages.map(
-          (msg: { role: string; content: string }) => ({
-            role: msg.role === "user" ? ("user" as const) : ("assistant" as const),
-            content: msg.content,
-          })
-        );
+  // Send only the last 10 messages, and only user/assistant roles
+  const history = messages
+    .slice(-10)
+    .map((msg: { role: string; content: string }) => ({
+      role: msg.role === "user" ? ("user" as const) : ("assistant" as const),
+      content: String(msg.content ?? ""),
+    }));
 
-        // Create stream
-        const stream = client.messages.stream({
-          model: "claude-3-5-sonnet-20241022",
-          max_tokens: 500,
-          system: systemPrompt,
-          messages: anthropicMessages,
-        });
+  try {
+    const client = new OpenAI({
+      baseURL: "https://www.freeai.com/api/v1",
+      apiKey,
+      timeout: 50_000,
+      maxRetries: 1,
+    });
 
-        // Create a readable stream that pipes the response
-        const readable = new ReadableStream<Uint8Array>({
-          async start(controller) {
-            try {
-              // Use event listeners for streaming
-              stream.on("text", (text) => {
-                controller.enqueue(encoder.encode(text));
-              });
+    const stream = await client.chat.completions.create({
+      model: process.env.FREEAI_MODEL || "auto/coding:free",
+      max_tokens: 2000, // some free models use part of this for thinking
+      stream: true,
+      messages: [{ role: "system", content: systemPrompt }, ...history],
+    });
 
-              stream.on("error", (error) => {
-                console.error("Stream error:", error);
-                if (
-                  error instanceof Error &&
-                  (error.message.includes("credit") ||
-                    error.message.includes("billing") ||
-                    error.message.includes("401") ||
-                    error.message.includes("400"))
-                ) {
-                  // Fall back to mock response
-                  const mockResponse = getMockResponse(
-                    latestUserMessage,
-                    courseTitle || "your course",
-                    lessonTitle || "this lesson"
-                  );
-                  controller.enqueue(encoder.encode(mockResponse));
-                  controller.close();
-                } else {
-                  controller.error(error);
-                }
-              });
+    const encoder = new TextEncoder();
 
-              stream.on("end", () => {
-                controller.close();
-              });
-            } catch (error) {
-              console.error("Stream setup error:", error);
-              const mockResponse = getMockResponse(
-                latestUserMessage,
-                courseTitle || "your course",
-                lessonTitle || "this lesson"
-              );
-              controller.enqueue(encoder.encode(mockResponse));
-              controller.close();
+    const readable = new ReadableStream<Uint8Array>({
+      async start(controller) {
+        let sentText = false;
+        try {
+          for await (const chunk of stream) {
+            const text = chunk.choices?.[0]?.delta?.content;
+            if (text) {
+              sentText = true;
+              controller.enqueue(encoder.encode(text));
             }
-          },
-        });
+          }
+        } catch (error) {
+          console.error("FreeAI stream error:", error);
+        }
+        if (!sentText) controller.enqueue(encoder.encode(UNAVAILABLE));
+        controller.close();
+      },
+    });
 
-        return new Response(readable, {
-          headers: {
-            "Content-Type": "text/event-stream",
-            "Cache-Control": "no-cache",
-            Connection: "keep-alive",
-            "X-Content-Type-Options": "nosniff",
-          },
-        });
-      } catch (apiError) {
-        console.error("API Error:", apiError);
-
-        // If real API fails, use mock response
-        const mockResponse = getMockResponse(
-          latestUserMessage,
-          courseTitle || "your course",
-          lessonTitle || "this lesson"
-        );
-
-        const readable = new ReadableStream<Uint8Array>({
-          start(controller) {
-            controller.enqueue(encoder.encode(mockResponse));
-            controller.close();
-          },
-        });
-
-        return new Response(readable, {
-          headers: {
-            "Content-Type": "text/event-stream",
-            "Cache-Control": "no-cache",
-            Connection: "keep-alive",
-          },
-        });
-      }
-    } else {
-      console.warn("Using mock AI responses (no API key configured)");
-      const mockResponse = getMockResponse(
-        latestUserMessage,
-        courseTitle || "your course",
-        lessonTitle || "this lesson"
-      );
-
-      const readable = new ReadableStream<Uint8Array>({
-        start(controller) {
-          controller.enqueue(encoder.encode(mockResponse));
-          controller.close();
-        },
-      });
-
-      return new Response(readable, {
-        headers: {
-          "Content-Type": "text/event-stream",
-          "Cache-Control": "no-cache",
-          Connection: "keep-alive",
-        },
-      });
-    }
+    return new Response(readable, { headers: textHeaders });
   } catch (error) {
-    console.error("AI Tutor error:", error);
-    return new Response(
-      JSON.stringify({
-        error: "Failed to get response from AI tutor",
-        details: error instanceof Error ? error.message : String(error),
-      }),
-      {
-        status: 500,
-        headers: { "Content-Type": "application/json" },
-      }
-    );
+    console.error("FreeAI error:", error);
+    return new Response(UNAVAILABLE, { headers: textHeaders });
   }
 }
 
