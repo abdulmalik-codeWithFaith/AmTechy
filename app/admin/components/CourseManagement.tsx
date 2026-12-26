@@ -12,6 +12,7 @@ import {
   updateDoc,
   Timestamp,
 } from "firebase/firestore";
+import AICourseGenerator from "./AICourseGenerator";
 
 interface Lesson {
   order: number;
@@ -277,6 +278,8 @@ export default function CourseManagement() {
           {message}
         </div>
       )}
+
+      <AICourseGenerator onPublished={loadCourses} />
 
       {/* Create Course Form */}
       {showCourseForm && (
