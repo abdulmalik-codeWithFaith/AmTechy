@@ -110,7 +110,7 @@ Ideas, feedback and pull requests are welcome.
 
 ## Author
 
-Built by Abdulrosheed Abdulmalik (Code with Faith).
+Built by Abdulrosheed Abdulmalik (codeWithFaith).
 
 ## License
 
